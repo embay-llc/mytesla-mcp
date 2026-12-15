@@ -66,7 +66,9 @@ Key points:
   ever act on that user's own vehicles.
 - The exposed tool set is fixed at 41. A prompt cannot cause the server to
   expose new capabilities or exceed the Tesla-approved scope.
-- PIN-protected actions (Valet, speed limit) require the user's PIN, which the
-  server does not hold on the AI's behalf.
+- Valet Mode and Speed Limit Mode use a PIN the user gives their assistant. The
+  server passes it to the car and does not store it, and no tool returns a PIN
+  that is already set. Like the Tesla app, `reset_valet_pin` can reset the
+  Valet PIN while Valet Mode is off.
 - Access is revocable instantly from the user's Tesla account (see
   [`SECURITY.md`](./SECURITY.md#revocation--youre-always-in-control)).

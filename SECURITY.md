@@ -55,8 +55,10 @@ OAuth-based.
   before any upstream Fleet API call.
 - **Injection-safe data access:** parameterized queries only.
 - **Secrets** live in the platform secret store, never in source control.
-- **Scope of action:** 41 fixed tools, no driving capability, PIN-protected
-  functions gated by the user's own PIN.
+- **Scope of action:** 41 fixed tools, no driving capability. Valet Mode and
+  Speed Limit Mode use a PIN the user gives their assistant; no tool reads a
+  PIN that is already set, and the Valet PIN can be reset while Valet Mode is
+  off, as in the Tesla app.
 
 ## Revocation — you're always in control
 

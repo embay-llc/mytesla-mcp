@@ -8,13 +8,15 @@ the car**. Each tool is annotated below with an MCP-standard hint:
 - **write** (`readOnlyHint: false, destructiveHint: true`) — changes vehicle
   state; reversible and low-consequence.
 - **write · sensitive** (`readOnlyHint: false, destructiveHint: true`) — grants
-  physical access or changes a security setting. PIN-protected actions require a
-  PIN the user sets; the AI cannot bypass it.
+  physical access or changes a security setting. Valet Mode and Speed Limit Mode
+  use a PIN the user gives their assistant; no tool reads a PIN that is
+  already set.
 - **write · off-car** (`readOnlyHint: false, destructiveHint: false`): sends
   something to mytesla.io and changes nothing on the car. Only `report_bug`.
 
 Every tool that changes anything on the car declares `destructiveHint: true`,
-so your AI asks before it runs one for the first time. The car is the object:
+so your AI can ask before it runs one. Whether it asks depends on the
+permission settings of your AI client. The car is the object:
 `report_bug`, which only sends feedback to mytesla.io, is the one write that is
 not destructive. The **write** vs **write ·
 sensitive** split above is our own description of consequence, not a difference
@@ -100,5 +102,8 @@ before any upstream call.
 ## What is **not** here
 
 There is no tool to steer, accelerate, brake, engage Autopilot/FSD, or otherwise
-move the vehicle. PIN-protected functions (Valet, speed limit) always require the
-user-set PIN — the AI cannot read, set, or bypass it.
+move the vehicle. Valet Mode and Speed Limit Mode use a PIN that you give your
+assistant, which passes it to the car; mytesla.io does not store it. No tool
+reads a PIN that is already set. With the PIN the tools turn these modes on and
+off and clear the Speed Limit PIN, and like the Tesla app `reset_valet_pin`
+resets the Valet PIN while Valet Mode is off.
